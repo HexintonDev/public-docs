@@ -259,6 +259,13 @@ The area at the image base contains real DLL headers; do not overwrite those whe
 Pointer values must describe the source's exact chain. Keep MaxHP and HP separate when the source
 uses separate fields.
 
+An x64 template-sized module may declare `"nativeExports": ["hl_hbkeys"]`. Studio then loads its
+owned native-export fixture under the requested module filename and verifies every declared export
+exists before the test starts. The fixture's `hl_hbkeys` export aliases `dataAddress`, so the test can
+plant source bytes there and exercise `openProcess():exportAddress` plus an export-bounded scan. Unknown,
+duplicate, non-ASCII, x86 or oversized declarations fail. This proves the package's native-export
+lookup path against an independent DLL; it does not prove the real game's export or surrounding bytes.
+
 For the player's actual toggle, declare an integration Lua case with ordered steps:
 
 ```json
